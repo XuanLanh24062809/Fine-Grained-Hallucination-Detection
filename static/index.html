@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Verity — Hallucination Audit</title>
+  <style>
+    :root{--bg:#f3f5f9;--card:#fff;--ink:#18243a;--muted:#65758c;--line:#e2e8f0;--blue:#2857d9;--navy:#132540;--green:#107b60;--red:#ba3349;--amber:#9a640c}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Segoe UI',Arial,sans-serif}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    button:disabled,input:disabled,select:disabled{cursor:not-allowed;opacity:.5}
+    button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #95b4ff;outline-offset:2px}
+    header{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:17px 32px;gap:20px}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:22px;letter-spacing:.2px}
+    header small{color:#b5c4d9}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{font-size:25px;font-weight:700;background:#315bda;border-radius:12px;width:44px;height:44px;display:grid;place-items:center}
+    .badges,.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+    .badge{border-radius:6px;padding:4px 9px;font-size:12px;font-weight:600;background:#edf1f7;color:#52627b;white-space:nowrap}
+    header .badge{background:#273d58;color:#d7e4fa}
+    header .badge.on{background:#174b48;color:#a8f4d5}
+    .main{max-width:1600px;margin:auto;padding:24px 28px}
+    .eyebrow{font-size:11px;font-weight:750;letter-spacing:1.7px;color:var(--muted);text-transform:uppercase}
+    .intro{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:15px}
+    .intro h2{font-size:27px;letter-spacing:-.6px}
+    .muted,small{color:var(--muted)}
+    .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+    .card,.side{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 14px #14284306}
+    .side{padding:18px;position:sticky;top:12px}
+    .side h3{font-size:16px}
+    .section{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+    .label{font-size:12px;font-weight:700;color:#41516a;display:block;margin-bottom:8px}
+    .seg{display:flex;gap:3px;background:#edf1f6;padding:4px;border-radius:8px}
+    .seg button{flex:1;border:0;background:transparent;color:#53657f;padding:8px 7px;border-radius:6px;font-size:12px;font-weight:650}
+    .seg button.active{background:#fff;box-shadow:0 1px 4px #17365b18;color:var(--blue)}
+    select,input[type=text]{width:100%;padding:10px;border:1px solid #ccd6e4;border-radius:7px;background:#fff;color:var(--ink)}
+    .slider{margin:16px 0}
+    .slider .row{justify-content:space-between}
+    .slider output{font:600 13px Consolas,monospace;color:var(--blue);background:#edf2ff;padding:3px 7px;border-radius:5px}
+    .slider input{width:100%;accent-color:var(--blue);margin:10px 0 0}
+    .range{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+    .btn{border:1px solid #d6deeb;border-radius:8px;padding:9px 14px;background:#fff;color:#40526e;font-weight:650;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:7px}
+    .primary{color:#fff;background:var(--blue);border-color:var(--blue)}
+    .primary:hover:not(:disabled){background:#2049bb}
+    .side .btn{width:100%}
+    .optcheck{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:12px;color:#33455f;line-height:1.4;cursor:pointer}
+    .optcheck input{margin-top:2px;accent-color:var(--blue)}
+    .optcheck small{display:block;font-size:11px;color:var(--muted)}
+    .tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:16px;padding:0 4px}
+    .tab{border:0;background:transparent;padding:0 0 13px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent}
+    .tab.active{color:var(--blue);border-color:var(--blue)}
+    .card{padding:18px;margin-bottom:16px}
+    .cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+    .cardhead h3{font-size:16px}
+    .presets{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 18px}
+    .chip{border:1px solid #dce3ef;background:#fff;border-radius:7px;color:#4d607e;padding:7px 10px;font-size:12px}
+    .chip:hover{border-color:#86a4f5;color:var(--blue)}
+    .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+    .field label small{font-weight:400}
+    textarea{width:100%;resize:vertical;min-height:145px;border:1px solid #d6deeb;border-radius:8px;padding:12px;line-height:1.65;color:#263750;background:#fbfcfe}
+    .actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px}
+    .metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 16px}
+    .metric{background:#fff;padding:12px 14px;border-radius:10px;border:1px solid var(--line)}
+    .metric .value{font-size:26px;font-weight:720;letter-spacing:-.6px}
+    .metric small{font-size:11px}
+    .green{color:var(--green)}
+    .red{color:var(--red)}
+    .results{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+    .results.pdfgrid{grid-template-columns:1.45fr 1fr}
+    .results .card{min-width:0}
+    .sentence{border:1px solid var(--line);padding:11px;border-radius:8px;margin:8px 0;cursor:pointer;background:#fff;transition:border-color .15s}
+    .sentence.bad{background:#fff4f4;border-color:#f0d6db}
+    .sentence.soft{background:#fffaf0;border-color:#f0d9ad}
+    .sentence.selected{outline:2px solid #6e91f5;outline-offset:1px}
+    .sentence .row{justify-content:space-between;margin-bottom:7px}
+    .sentence p{line-height:1.7}
+    .badbadge{background:#ffe1e5;color:var(--red)}
+    .softbadge{background:#fef0d6;color:var(--amber)}
+    .goodbadge{background:#e3f6ee;color:var(--green)}
+    .expbadge{background:#eaf1ff;color:#2857d9;font-size:11px;padding:3px 7px}
+    mark{background:#ffd0d6;color:#98253b;border-radius:3px;padding:1px 3px;font-weight:650}
+    .kw{background:#e6efff;color:#1d44a8;border-radius:3px;padding:0 2px;font-weight:600}
+    .evidence{background:#f8fafc;border:1px solid var(--line);padding:13px;border-radius:8px;margin-top:10px}
+    .evidence p{margin-top:8px;line-height:1.7}
+    .selectedquote{border-left:3px solid #6f93f9;padding:10px 12px;background:#eff4ff;border-radius:0 7px 7px 0;margin:10px 0 15px;font-size:13px}
+    .inline .sentence{display:inline;padding:2px 3px;border:0;border-radius:4px;line-height:2.2}
+    .inline .sentence .row,.inline .sentence .span-hint{display:none}
+    .inline .sentence p{display:inline}
+    .empty{border:1px dashed #d5deeb;color:var(--muted);padding:25px;text-align:center;border-radius:8px}
+    .empty.ok{border-color:#a7e3cc;background:#f2fbf7;color:#126851}
+    .modecards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}
+    .modecard{padding:12px;text-align:left;border:1px solid #dce3ef;background:#fff;border-radius:8px;color:var(--ink)}
+    .modecard.active{border-color:var(--blue);background:#eff4ff}
+    .modecard b{display:block;margin-bottom:3px}
+    .modecard small{font-size:11px}
+    .drop{background:#f8faff;border:1.5px dashed #b8c8e4;border-radius:9px;padding:24px 10px;text-align:center;display:block;cursor:pointer}
+    .drop strong{display:block;color:#355cc1;margin-bottom:5px}
+    .drop input{max-width:100%;margin-top:10px}
+    .drop.drag{background:#e1ebff}
+    .pages{margin-top:12px}
+    .check{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:12px}
+    .pdfpaper{background:#fff;max-width:440px;margin:auto;min-height:390px;padding:32px 28px;box-shadow:0 3px 18px #1f334026;color:#273348;font-family:Georgia,serif}
+    .pdfpaper h3{font-size:19px;margin-bottom:12px}
+    .pdfpaper p{margin:13px 0;line-height:1.8}
+    .pdfview{background:#e6ebf2;padding:16px;min-height:480px;border-radius:8px}
+    iframe{width:100%;height:600px;border:0;border-radius:6px;background:#fff}
+    .progress{height:6px;background:#e0e8f8;border-radius:10px;overflow:hidden;margin-top:12px}
+    .progress div{height:100%;width:40%;background:var(--blue);animation:slide 1.2s infinite alternate}
+    @keyframes slide{to{transform:translateX(150%)}}
+    .error{color:#a72b3e;background:#fff0f1;border:1px solid #f5cdd4;padding:12px;border-radius:8px;margin-bottom:12px}
+    .footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:16px 0;margin-top:6px}
+    .hide{display:none!important}
+    @media(max-width:1050px){.layout{grid-template-columns:240px minmax(0,1fr)}.results,.results.pdfgrid,.twocol{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}header{padding:14px 18px}.main{padding:16px}}
+    @media(max-width:700px){.layout{grid-template-columns:1fr}.side{position:static}.modecards{grid-template-columns:1fr}header,.intro{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:repeat(2,1fr)}.tabs{gap:12px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">V</div>
+      <div>
+        <h1>Verity<span style="color:#9ab6ff">.</span></h1>
+        <small>LLM Hallucination Audit</small>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge on" id="device">● Đang kết nối…</span>
+      <span class="badge" id="statusD">DeBERTa Sentence</span>
+      <span class="badge" id="statusB">BERT</span>
+      <span class="badge" id="statusT">DeBERTa Token</span>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="intro">
+      <div>
+        <h2>Hallucination Content Verification System</h2>
+      </div>
+      <span class="badge" id="demoTag">Đang kiểm tra backend…</span>
+    </div>
+
+    <div class="layout">
+      <aside class="side">
+        <div class="eyebrow">configuration</div>
+
+        <div class="section">
+          <label class="label">Loại tác vụ</label>
+          <div class="seg" id="tasks">
+            <button data-task="QA">QA</button>
+            <button data-task="Summary" class="active">Summary</button>
+            <button data-task="Data2txt">Data2txt</button>
+          </div>
+          <label class="label" style="margin-top:16px">Mô hình · Giai đoạn 1</label>
+          <select id="mode">
+            <option value="deberta" selected>DeBERTa Task-Aware (Mặc định)</option>
+            <option value="ensemble">Ensemble · BERT + DeBERTa</option>
+            <option value="bert">BERT Baseline</option>
+          </select>
+        </div>
+
+        <div class="section">
+          <div class="eyebrow">Threshold tuning</div>
+          <div id="sliders"></div>
+          <button class="btn" id="reset">↺ Khôi phục ngưỡng tối ưu</button>
+        </div>
+
+        <div class="section">
+          <div class="eyebrow">Inference enhancements</div>
+          <label class="optcheck">
+            <input type="checkbox" id="optQueryExp" checked>
+            <span><b>BM25 Local Query Expansion</b></span>
+          </label>
+          <label class="optcheck">
+            <input type="checkbox" id="optSoftGate" checked>
+            <span><b>Cổng mềm (Soft Gating)</b><small id="softGateHint"></small></span>
+          </label>
+          <label class="optcheck">
+            <input type="checkbox" id="optCalib">
+            <span><b>Platt Calibration theo tác vụ</b><small id="calibHint"></small></span>
+          </label>
+        </div>
+
+        <div class="section">
+          <label class="label">Nguồn dữ liệu</label>
+          <select id="connection">
+            <option value="api">FastAPI Local</option>
+            <option value="demo">Demo</option>
+          </select>
+          <div id="apiFields">
+            <input type="text" id="apiBase" placeholder="http://127.0.0.1:8000" style="margin-top:8px">
+            <button class="btn" id="connect" style="margin-top:8px">Kết nối lại API</button>
+          </div>
+          <small id="apiStatus" style="display:block;margin-top:6px">Đang kiểm tra kết nối…</small>
+        </div>
+      </aside>
+
+      <main>
+        <nav class="tabs">
+          <button class="tab active" data-tab="text">▤ &nbsp; Text &amp; Evidence Audit</button>
+          <button class="tab" data-tab="pdf">▧ &nbsp; PDF Audit &amp; Highlight</button>
+        </nav>
+
+        <div id="error" class="error hide" role="alert"></div>
+
+        <section id="textTab">
+          <div class="card">
+            <div class="cardhead">
+              <h3>Input Context</h3>
+            </div>
+            <div class="eyebrow">Preset examples</div>
+            <div class="presets" id="presets"></div>
+            <div class="twocol">
+              <div class="field">
+                <label for="context">Source</label>
+                <textarea id="context" placeholder="Dán tài liệu nguồn tiếng Anh tại đây…"></textarea>
+              </div>
+              <div class="field">
+                <label for="response">LLM Response</label>
+                <textarea id="response" placeholder="Dán câu trả lời hoặc bản tóm tắt tiếng Anh cần kiểm tra…"></textarea>
+              </div>
+            </div>
+            <div class="actions">
+              <button id="clear" class="btn">Clear</button>
+              <button id="analyze" class="btn primary">Analyze Hallucinations</button>
+            </div>
+          </div>
+
+          <div class="metrics" id="textMetrics"></div>
+
+          <div class="results">
+            <div class="card">
+              <div class="cardhead">
+                <h3>Hallucination Analysis</h3>
+                <div class="seg" id="view">
+                  <button data-view="list" class="active">Từng câu</button>
+                  <button data-view="inline">Liền mạch</button>
+                </div>
+              </div>
+              <div class="row" style="margin-bottom:8px">
+                <span class="badge goodbadge">Grounded</span>
+                <span class="badge badbadge">Hallucinated</span>
+                <span class="badge softbadge">Soft-Gated</span>
+              </div>
+              <div id="sentenceList"></div>
+            </div>
+
+            <div class="card">
+              <div class="cardhead">
+                <h3>BM25 Evidence Viewer</h3>
+                <span class="badge">Top evidence</span>
+              </div>
+              <div id="evidenceList"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="pdfTab" class="hide">
+          <div class="card">
+            <div class="cardhead">
+              <h3>Cấu hình PDF</h3>
+            </div>
+            <div class="modecards">
+              <button class="modecard active" data-pdf="2A">
+                <b>2A · Tự kiểm tra chéo</b>
+                <small>Abstract / Summary vs. Body</small>
+              </button>
+              <button class="modecard" data-pdf="2B">
+                <b>2B · Chia vùng trang</b>
+                <small>Text + Source Appendix</small>
+              </button>
+              <button class="modecard" data-pdf="2C">
+                <b>2C · Hai tài liệu PDF</b>
+                <small>Source PDF + Target PDF</small>
+              </button>
+            </div>
+
+            <div id="uploads" class="twocol"></div>
+
+            <div id="pageFields" class="hide pages">
+              <div class="twocol">
+                <div>
+                  <label class="label" for="textPages">Trang cần kiểm tra</label>
+                  <input type="text" id="textPages" placeholder="Ví dụ: 1 hoặc 1-2">
+                </div>
+                <div>
+                  <label class="label" for="sourcePages">Trang chứa nguồn</label>
+                  <input type="text" id="sourcePages" placeholder="Ví dụ: 2-4">
+                </div>
+              </div>
+              <label class="check">
+                <input id="autoSplit" type="checkbox">
+                Tự động tách theo tiêu đề mục (APPENDIX / SOURCE DOCUMENTS / REFERENCE)
+              </label>
+            </div>
+
+            <div class="actions">
+              <button class="btn" id="pdfDemo">Xem kết quả mẫu</button>
+              <button class="btn primary" id="pdfAnalyze">Kiểm tra PDF</button>
+            </div>
+
+            <div id="progress" class="hide">
+              <div class="progress"><div></div></div>
+              <small>Đang trích xuất PDF, chạy BM25 &amp; mô hình 2 giai đoạn…</small>
+            </div>
+          </div>
+
+          <div class="metrics" id="pdfMetrics"></div>
+
+          <div class="results pdfgrid">
+            <div class="card">
+              <div class="cardhead">
+                <h3>PDF đã kiểm tra</h3>
+                <a class="btn primary hide" id="download" download="checked_output.pdf">↓ Tải PDF</a>
+              </div>
+              <div id="pdfPreview" class="pdfview"></div>
+              <small id="pdfNote" style="display:block;margin-top:8px"></small>
+            </div>
+
+            <div class="card">
+              <div class="cardhead">
+                <h3>Câu bị cảnh báo</h3>
+                <span id="pdfCount" class="badge badbadge">0</span>
+              </div>
+              <div id="pdfSentences"></div>
+              <div class="section">
+                <h3>BM25 Evidence Viewer</h3>
+                <div id="pdfEvidence"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          Ngôn ngữ hỗ trợ: <b>English.</b><br>
+          Phạm vi kiểm chứng: Đánh giá tính trung thực so với tài liệu nguồn cung cấp — vùng nguồn phải chứa nội dung văn bản gốc, không kiểm chứng qua Internet.
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    const STOPWORDS = new Set([
+      'this','that','with','from','have','were','been','will','they','their','there','about','which',
+      'when','where','what','into','only','also','more','than','then','such','over','under','after',
+      'before','between','through','during','while','because','other','some','many','most','does','did'
+    ]);
+
+    const demoExamples = [
+      {
+        id: 'grounded',
+        label: '01 · Grounded',
+        task_type: 'QA',
+        context: 'The Central Public Library opens at 8:00 a.m. on weekdays. It closes at 6:00 p.m.',
+        response: 'The Central Public Library opens at 8:00 a.m. on weekdays.',
+        rows: [['The Central Public Library opens at 8:00 a.m. on weekdays.', 0.04, 0.08, '', 0.08, [], 'The Central Public Library opens at 8:00 a.m. on weekdays.']]
+      },
+      {
+        id: 'data',
+        label: '02 · Data2txt',
+        task_type: 'Data2txt',
+        context: 'name: Apna Indian Kitchen | business_stars: 4.5 | hours: Tue-Sun 16:30-21:00',
+        response: 'Apna Indian Kitchen is a 5-star restaurant open 24/7. It also offers seafood platters.',
+        rows: [
+          ['Apna Indian Kitchen is a 5-star restaurant open 24/7.', 0.92, 0.78, ['5-star', '24/7'], 0.93, [], 'business_stars: 4.5 | hours: Tue-Sun 16:30-21:00'],
+          ['It also offers seafood platters.', 0.24, 0.19, 'seafood platters', 0.94, ['Apna Indian Kitchen'], 'name: Apna Indian Kitchen | business_stars: 4.5 | hours: Tue-Sun 16:30-21:00']
+        ]
+      },
+      {
+        id: 'summary',
+        label: '03 · Summary',
+        task_type: 'Summary',
+        context: 'GreenGrid Energy will invest $65 million to construct a new assembly facility in Nevada. Construction begins in April. The company expects to create 450 jobs. No long-term exclusive agreements have been finalized.',
+        response: 'GreenGrid will invest $90 million in Nevada. Construction begins in April. GreenGrid signed an exclusive 10-year supply deal with Tesla Energy. It expects to create 450 jobs.',
+        rows: [
+          ['GreenGrid will invest $90 million in Nevada.', 0.912, 0.745, '$90 million', 0.94, [], 'GreenGrid Energy will invest $65 million to construct a new assembly facility in Nevada.', 'The company expects to create 450 jobs.'],
+          ['Construction begins in April.', 0.04, 0.08, '', 0.05, [], 'Construction begins in April.'],
+          ['GreenGrid signed an exclusive 10-year supply deal with Tesla Energy.', 0.89, 0.72, 'signed an exclusive 10-year supply deal with Tesla Energy', 0.91, [], 'No long-term exclusive agreements have been finalized.', 'GreenGrid Energy will invest $65 million to construct a new assembly facility in Nevada.'],
+          ['It expects to create 450 jobs.', 0.05, 0.07, '', 0.06, ['GreenGrid', 'Tesla Energy'], 'The company expects to create 450 jobs.']
+        ]
+      },
+      {
+        id: 'qa',
+        label: '04 · QA',
+        task_type: 'QA',
+        context: 'The coastal monitoring team collected 200 water samples in June. The report describes the sampling procedure, but does not identify the sponsor.',
+        response: 'The coastal monitoring team collected 200 water samples in June. NASA funded the study.',
+        rows: [
+          ['The coastal monitoring team collected 200 water samples in June.', 0.04, 0.08, '', 0.07, [], 'The coastal monitoring team collected 200 water samples in June.'],
+          ['NASA funded the study.', 0.89, 0.76, 'NASA funded', 0.92, [], 'The report describes the sampling procedure, but does not identify the sponsor.']
+        ]
+      }
+    ];
+
+    const demoConfig = {
+      device: 'cuda',
+      default_mode: 'deberta',
+      available_models: { bert: true, deberta_sentence: true, deberta_token: true },
+      mode_defaults: {
+        deberta: {
+          QA: { alpha: 1.00, sent_threshold: 0.10, token_threshold: 0.45 },
+          Summary: { alpha: 1.00, sent_threshold: 0.10, token_threshold: 0.45 },
+          Data2txt: { alpha: 1.00, sent_threshold: 0.41, token_threshold: 0.50 }
+        },
+        ensemble: {
+          QA: { alpha: 0.80, sent_threshold: 0.12, token_threshold: 0.45 },
+          Summary: { alpha: 1.00, sent_threshold: 0.10, token_threshold: 0.45 },
+          Data2txt: { alpha: 0.55, sent_threshold: 0.52, token_threshold: 0.50 }
+        },
+        bert: {
+          QA: { alpha: 0.00, sent_threshold: 0.17, token_threshold: 0.45 },
+          Summary: { alpha: 0.00, sent_threshold: 0.15, token_threshold: 0.45 },
+          Data2txt: { alpha: 0.00, sent_threshold: 0.61, token_threshold: 0.50 }
+        }
+      },
+      defaults: {
+        QA: { alpha: 1.00, sent_threshold: 0.10, token_threshold: 0.45 },
+        Summary: { alpha: 1.00, sent_threshold: 0.10, token_threshold: 0.45 },
+        Data2txt: { alpha: 1.00, sent_threshold: 0.41, token_threshold: 0.50 }
+      },
+      inference_features: {
+        markdown_clean: true,
+        query_expansion: true,
+        soft_gating: true,
+        soft_gate_token_threshold: 0.90,
+        soft_gate_max_floor: 0.15,
+        soft_gate_ratio: 0.45,
+        calibration_available: false,
+        calibration_thresholds: {}
+      },
+      presets: demoExamples
+    };
+
+    let config = demoConfig;
+    let task = 'Summary';
+    let savedTextTask = 'Summary';
+    let tab = 'text';
+    let pdfMode = '2A';
+    let view = 'list';
+    let textResult = null;
+    let pdfResult = null;
+    let selectedText = null;
+    let selectedPdf = null;
+    let connected = false;
+    let pdfSample = false;
+
+    const sliderDefs = [
+      ['sent_threshold', 'sentence_threshold', 0.05, 0.90, 0.01],
+      ['token_threshold', 'token_threshold', 0.20, 0.85, 0.01],
+      ['alpha', 'alpha', 0.00, 1.00, 0.01]
+    ];
+
+    $('sliders').innerHTML = sliderDefs.map(([id, label, min, max, step]) => `
+      <div class="slider">
+        <div class="row">
+          <label for="${id}" class="label" style="margin:0">${label}</label>
+          <output id="${id}Value"></output>
+        </div>
+        <input type="range" id="${id}" min="${min}" max="${max}" step="${step}">
+        <div class="range"><span>${min.toFixed(2)}</span><span>${max.toFixed(2)}</span></div>
+      </div>
+    `).join('');
+
+    const val = id => Number($(id).value);
+    const params = () => ({
+      task_type: task,
+      mode: $('mode').value,
+      alpha: val('alpha'),
+      sent_threshold: val('sent_threshold'),
+      token_threshold: val('token_threshold'),
+      query_expansion: $('optQueryExp').checked,
+      soft_gating: $('optSoftGate').checked && !!(config.available_models?.deberta_token),
+      use_calibration: $('optCalib').checked && !!(config.inference_features?.calibration_available)
+    });
+
+    function showError(msg = '') {
+      $('error').textContent = msg;
+      $('error').classList.toggle('hide', !msg);
+    }
+
+    function getActiveDefaults(modeKey, taskKey) {
+      const mMap = config.mode_defaults?.[modeKey];
+      const base = (mMap && mMap[taskKey]) ? { ...mMap[taskKey] } : { ...(config.defaults?.[taskKey] || {}) };
+      if ($('optCalib').checked && config.inference_features?.calibration_available) {
+        const calTh = config.inference_features?.calibration_thresholds?.[modeKey]?.[taskKey];
+        if (calTh !== undefined) base.sent_threshold = calTh;
+      }
+      return base;
+    }
+
+    function resetSliders() {
+      const d = getActiveDefaults($('mode').value, task);
+      if (!d) return;
+      sliderDefs.forEach(([id]) => {
+        if (d[id] !== undefined) $(id).value = d[id];
+      });
+      refresh();
+    }
+
+    function setTask(t, shouldReset = true) {
+      task = t;
+      if (!(tab === 'pdf' && pdfMode === '2A')) {
+        savedTextTask = t;
+      }
+      document.querySelectorAll('[data-task]').forEach(b => {
+        b.classList.toggle('active', b.dataset.task === t);
+        b.disabled = (tab === 'pdf' && pdfMode === '2A' && b.dataset.task !== 'Summary');
+      });
+      if (shouldReset) resetSliders();
+      else refresh();
+    }
+
+    function configure(c) {
+      config = c;
+      const a = c.available_models || {};
+      const feat = c.inference_features || {};
+
+      const badgeDefs = [
+        ['statusD', 'DeBERTa Sentence', !!a.deberta_sentence],
+        ['statusB', 'BERT', !!a.bert],
+        ['statusT', 'DeBERTa Token', !!a.deberta_token]
+      ];
+      badgeDefs.forEach(([id, label, on]) => {
+        $(id).classList.toggle('on', on);
+        $(id).textContent = `${label}${on ? ' ✓' : ' ✗'}`;
+      });
+
+      const isDemo = $('connection').value === 'demo';
+      const devLabel = c.device === 'cuda' ? 'CUDA GPU' : String(c.device || 'CPU').toUpperCase();
+      $('device').classList.add('on');
+      $('device').textContent = `● ${devLabel}${isDemo ? ' · mô phỏng' : ''}`;
+
+      const options = {
+        deberta: !!a.deberta_sentence,
+        ensemble: !!(a.bert && a.deberta_sentence),
+        bert: !!a.bert
+      };
+      for (const o of $('mode').options) o.disabled = !options[o.value];
+
+      const preferred = c.default_mode || 'deberta';
+      if (options[preferred]) $('mode').value = preferred;
+      else if (!options[$('mode').value]) {
+        $('mode').value = Object.keys(options).find(k => options[k]) || '';
+      }
+
+      $('optQueryExp').checked = feat.query_expansion !== false;
+      $('optSoftGate').disabled = !a.deberta_token;
+      $('optSoftGate').checked = !!a.deberta_token && (feat.soft_gating !== false);
+      const sgTh = Number(feat.soft_gate_token_threshold ?? 0.90).toFixed(2);
+      $('softGateHint').textContent = a.deberta_token
+        ? `Mở khóa câu vùng lấp lửng khi token ≥ ${sgTh}`
+        : 'Cần nạp mô hình DeBERTa Token để bật';
+
+      const hasCalib = !!feat.calibration_available;
+      $('optCalib').disabled = !hasCalib;
+      if (!hasCalib) $('optCalib').checked = false;
+      $('calibHint').textContent = hasCalib
+        ? 'Đã nạp calibration.json (đưa xác suất về thang đo đồng nhất)'
+        : 'Chưa có models/calibration.json (chạy fit_calibration.py để bật)';
+
+      $('presets').innerHTML = (c.presets || [])
+        .map((p, i) => `<button class="chip" data-preset="${i}">${esc(p.label)}</button>`)
+        .join('');
+      document.querySelectorAll('[data-preset]').forEach(b => {
+        b.onclick = () => loadPreset(c.presets[+b.dataset.preset]);
+      });
+      resetSliders();
+    }
+
+    function refresh() {
+      sliderDefs.forEach(([id]) => { $(id + 'Value').textContent = val(id).toFixed(2); });
+      $('alpha').disabled = $('mode').value !== 'ensemble';
+      $('token_threshold').disabled = !config.available_models?.deberta_token;
+
+      const ready = !!$('mode').value && ($('connection').value === 'demo' || connected);
+      $('analyze').disabled = !ready;
+      $('pdfAnalyze').disabled = !ready;
+      renderText();
+      renderPdf();
+    }
+
+    function loadPreset(p) {
+      setTask(p.task_type, true);
+      $('context').value = p.context;
+      $('response').value = p.response;
+      textResult = null;
+      selectedText = null;
+      renderText();
+      showError();
+    }
+
+    function buildDemoSample(p) {
+      let offset = 0;
+      return {
+        elapsed_sec: 0.78,
+        device: 'cuda',
+        sentences: p.rows.map(([text, d, b, sp, spScore, expTerms, ...e], i) => {
+          const start = offset;
+          offset += text.length + 1;
+          const spans = (Array.isArray(sp) ? sp : [sp]).filter(Boolean).map(t => {
+            const idx = text.indexOf(t);
+            return { start: idx, end: idx + t.length, text: t, score: spScore || 0.89 };
+          }).filter(s => s.start >= 0);
+          return {
+            sent_id: i,
+            text,
+            char_start: start,
+            char_end: start + text.length,
+            probs: { deberta: d, bert: b, ensemble: 0.80 * d + 0.20 * b },
+            spans,
+            token_probs: spans.map(s => [s.start, s.end, s.score]),
+            bm25_expanded_terms: expTerms || [],
+            bm25_evidences: e.map((t, j) => ({ rank: j + 1, bm25_score: 12.45 - j * 3.23, text: t }))
+          };
+        })
+      };
+    }
+
+    function derive(s) {
+      const p = s.probs || {};
+      const mode = $('mode').value;
+      const sentTh = val('sent_threshold');
+      const tokTh = val('token_threshold');
+      const feat = config.inference_features || {};
+      const sgTokTh = Number(feat.soft_gate_token_threshold ?? 0.90);
+      const sgFloor = Math.max(
+        0.03,
+        Math.min(Number(feat.soft_gate_max_floor ?? 0.15), sentTh * Number(feat.soft_gate_ratio ?? 0.45))
+      );
+
+      const score = mode === 'ensemble'
+        ? (Number.isFinite(p.deberta) && Number.isFinite(p.bert) ? val('alpha') * p.deberta + (1 - val('alpha')) * p.bert : null)
+        : p[mode];
+
+      const hardBad = Number.isFinite(score) ? score >= sentTh : !!s.is_hallucinated;
+      const hasTokenModel = !!config.available_models?.deberta_token;
+      const allowSoft = $('optSoftGate').checked && hasTokenModel;
+
+      let maxTok = 0;
+      if (Array.isArray(s.token_probs) && s.token_probs.length) {
+        maxTok = Math.max(...s.token_probs.map(t => Number(t[2]) || 0));
+      } else if (Array.isArray(s.spans) && s.spans.length) {
+        maxTok = Math.max(...s.spans.map(sp => Number(sp.max_score ?? sp.score ?? 0)));
+      }
+
+      const softGated = allowSoft && !hardBad && Number.isFinite(score) && score >= sgFloor && maxTok >= sgTokTh;
+      const bad = hardBad || softGated;
+
+      let spans = [];
+      if (bad && hasTokenModel) {
+        const effTokTh = softGated ? sgTokTh : tokTh;
+        if (Array.isArray(s.token_probs) && s.token_probs.length) {
+          spans = s.token_probs
+            .filter(t => Number(t[2]) >= effTokTh)
+            .map(t => [Number(t[0]), Number(t[1])]);
+        } else if (Array.isArray(s.spans) && s.spans.length) {
+          spans = s.spans
+            .filter(sp => (sp.score === undefined || Number(sp.score) >= effTokTh))
+            .map(sp => [Number(sp.start), Number(sp.end)]);
+        }
+      }
+      return { ...s, score, bad: hardBad || (softGated && spans.length > 0), softGated: softGated && spans.length > 0, spans };
+    }
+
+    function highlighted(s) {
+      const chars = Array.from(s.text || '');
+      const ranges = (s.spans || [])
+        .filter(([a, b]) => Number.isInteger(a) && Number.isInteger(b) && a >= 0 && b > a && b <= chars.length)
+        .sort((a, b) => a[0] - b[0]);
+
+      const merged = [];
+      for (const r of ranges) {
+        const m = merged.at(-1);
+        if (m && (r[0] <= m[1] + 2 || /^\s*$/.test(chars.slice(m[1], r[0]).join('')))) {
+          m[1] = Math.max(m[1], r[1]);
+        } else {
+          merged.push([...r]);
+        }
+      }
+
+      let last = 0;
+      let out = '';
+      for (const [a, b] of merged) {
+        out += esc(chars.slice(last, a).join('')) + '<mark>' + esc(chars.slice(a, b).join('')) + '</mark>';
+        last = b;
+      }
+      return out + esc(chars.slice(last).join(''));
+    }
+
+    function highlightOverlap(evidenceText, querySentence, expandedTerms = []) {
+      const safe = esc(evidenceText);
+      const combined = [querySentence || '', ...(expandedTerms || [])].join(' ');
+      const tokens = [...new Set(
+        combined.toLowerCase().match(/[a-z0-9]{4,}/g) || []
+      )].filter(w => !STOPWORDS.has(w));
+      if (!tokens.length) return safe;
+      const pattern = new RegExp(`\\b(${tokens.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'gi');
+      return safe.replace(pattern, '<span class="kw">$1</span>');
+    }
+
+    function scoreText(n) { return Number.isFinite(n) ? n.toFixed(2) : '—'; }
+
+    function sentenceCard(s, selected, isPdf = false) {
+      const p = s.probs || {};
+      const ensVal = Number.isFinite(p.deberta) && Number.isFinite(p.bert)
+        ? val('alpha') * p.deberta + (1 - val('alpha')) * p.bert
+        : null;
+      const tooltip = `DeBERTa: ${scoreText(p.deberta)} | BERT: ${scoreText(p.bert)} | Ensemble: ${scoreText(ensVal)}${s.softGated ? ' | Mở khóa bởi Soft Gating (Stage 2)' : ''}`;
+      const badgeCls = s.softGated ? 'softbadge' : (s.bad ? 'badbadge' : 'goodbadge');
+      const badgeLabel = s.softGated ? 'Soft-Gated' : (s.bad ? 'Hallucinated' : 'Grounded');
+      const cardCls = s.softGated ? 'soft' : (s.bad ? 'bad' : '');
+      return `
+        <div tabindex="0" role="button" data-id="${esc(s.sent_id)}" title="${esc(tooltip)}"
+             class="sentence ${cardCls} ${String(s.sent_id) === String(selected) ? 'selected' : ''}">
+          <div class="row">
+            <small>${isPdf ? 'Trang ' + esc(s.page) + ' · ' : ''}Câu ${Number(s.sent_id) + 1}</small>
+            <span title="${esc(tooltip)}" class="badge ${badgeCls}">
+              ${badgeLabel} · ${scoreText(s.score)}
+            </span>
+          </div>
+          <p>${highlighted(s)}</p>
+          ${s.bad && !s.spans.length ? '<small class="span-hint">Chưa có span vượt ngưỡng hoặc token model chưa nạp.</small>' : ''}
+        </div>`;
+    }
+
+    function evidencePanel(s) {
+      if (!s) return '<div class="empty">Chọn một câu để xem đoạn nguồn BM25 đối chiếu.</div>';
+      const exp = Array.isArray(s.bm25_expanded_terms) ? s.bm25_expanded_terms : [];
+      const expTag = exp.length
+        ? `<div style="margin-top:6px"><span class="badge expbadge">+BM25 ngữ cảnh câu trước: ${esc(exp.join(', '))}</span></div>`
+        : '';
+      const cards = (s.bm25_evidences || []).slice(0, 3).map(e => `
+        <div class="evidence">
+          <div class="row" style="justify-content:space-between">
+            <b>Evidence #${esc(e.rank)}</b>
+            <span class="badge">BM25 ${Number(e.bm25_score).toFixed(2)}</span>
+          </div>
+          <p>${highlightOverlap(e.text, s.text, exp)}</p>
+        </div>`).join('');
+      return `
+        <div class="selectedquote">
+          <small>CÂU ĐANG CHỌN</small><br>${highlighted(s)}${expTag}
+        </div>
+        ${cards || '<div class="empty">Không có đoạn nguồn được trả về.</div>'}`;
+    }
+
+    function metricCard(label, v, c = '') {
+      return `<div class="metric"><small>${label}</small><div class="value ${c}">${esc(v)}</div></div>`;
+    }
+
+    function rows(result) { return (result?.sentences || []).map(derive); }
+
+    function bindRows(container, fn) {
+      container.querySelectorAll('[data-id]').forEach(el => {
+        el.onclick = () => fn(el.dataset.id);
+        el.onkeydown = e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(el.dataset.id); }
+        };
+      });
+    }
+
+    function renderText() {
+      const a = rows(textResult);
+      const b = a.filter(s => s.bad);
+      const sec = textResult && Number.isFinite(Number(textResult.elapsed_sec))
+        ? Number(textResult.elapsed_sec).toFixed(2) + ' s' : '—';
+
+      $('textMetrics').innerHTML =
+        metricCard('Tổng số câu', textResult ? a.length : '—') +
+        metricCard('Grounded', textResult ? a.length - b.length : '—', 'green') +
+        metricCard('Hallucinated', textResult ? b.length : '—', 'red') +
+        metricCard('Tỷ lệ ảo giác', textResult ? (a.length ? (100 * b.length / a.length).toFixed(1) : '0.0') + '%' : '—', 'red') +
+        metricCard('Thời gian', sec);
+
+      if (!a.some(s => String(s.sent_id) === String(selectedText))) {
+        selectedText = (b[0] || a[0])?.sent_id ?? null;
+      }
+      $('sentenceList').className = view === 'inline' ? 'inline' : '';
+      $('sentenceList').innerHTML = a.map(s => sentenceCard(s, selectedText)).join(view === 'inline' ? ' ' : '')
+        || '<div class="empty">Nhập văn bản hoặc chọn ví dụ mẫu, sau đó bấm <b>Analyze Hallucinations</b>.</div>';
+      bindRows($('sentenceList'), id => { selectedText = id; renderText(); });
+      $('evidenceList').innerHTML = evidencePanel(a.find(s => String(s.sent_id) === String(selectedText)));
+    }
+
+    function renderPdf() {
+      const a = rows(pdfResult);
+      const b = a.filter(s => s.bad);
+      const sec = pdfResult && Number.isFinite(Number(pdfResult.elapsed_sec))
+        ? Number(pdfResult.elapsed_sec).toFixed(2) + ' s' : '—';
+
+      $('pdfMetrics').innerHTML =
+        metricCard('Tổng số trang', pdfResult ? pdfResult.total_pages : '—') +
+        metricCard('Tổng số câu', pdfResult ? a.length : '—') +
+        metricCard('Câu ảo giác', pdfResult ? b.length : '—', 'red') +
+        metricCard('Tỷ lệ ảo giác', pdfResult ? (a.length ? (100 * b.length / a.length).toFixed(1) : '0.0') + '%' : '—', 'red') +
+        metricCard('Thời gian', sec);
+
+      $('pdfCount').textContent = b.length;
+      if (!b.some(s => String(s.sent_id) === String(selectedPdf))) {
+        selectedPdf = b[0]?.sent_id ?? null;
+      }
+
+      if (!pdfResult) {
+        $('pdfSentences').innerHTML = '<div class="empty">Tải file PDF lên và nhấn Kiểm tra PDF.</div>';
+      } else if (!b.length) {
+        $('pdfSentences').innerHTML = '<div class="empty ok">Không phát hiện ảo giác nào ở ngưỡng hiện tại.</div>';
+      } else {
+        $('pdfSentences').innerHTML = b.map(s => sentenceCard(s, selectedPdf, true)).join('');
+      }
+      bindRows($('pdfSentences'), id => { selectedPdf = id; renderPdf(); });
+      $('pdfEvidence').innerHTML = evidencePanel(b.find(s => String(s.sent_id) === String(selectedPdf)));
+
+      $('download').classList.toggle('hide', !pdfResult?.pdf_download_url);
+      if (pdfSample) {
+        $('pdfPreview').innerHTML = `
+          <article class="pdfpaper">
+            <small>DEMO REPORT / PAGE 1</small>
+            <h3>GreenGrid Energy<br>Expansion Brief</h3>
+            <hr>
+            <p><b>Executive Summary</b></p>
+            ${a.map(s => '<p>' + highlighted(s) + '</p>').join('')}
+            <hr>
+          </article>`;
+        $('pdfNote').textContent = 'Bản xem trước mô phỏng, không sinh tệp PDF.';
+      } else if (pdfResult?.pdf_preview_url) {
+        const url = apiUrl(pdfResult.pdf_preview_url);
+        if ($('pdfPreview').dataset.url !== url || !$('pdfPreview').querySelector('iframe')) {
+          $('pdfPreview').innerHTML = '';
+          const iframe = document.createElement('iframe');
+          iframe.src = url;
+          iframe.title = 'PDF đã kiểm tra';
+          $('pdfPreview').append(iframe);
+          $('pdfPreview').dataset.url = url;
+        }
+        $('download').href = apiUrl(pdfResult.pdf_download_url);
+        $('pdfNote').textContent = 'PDF được tạo theo ngưỡng lúc bấm phân tích, kéo thanh trượt hoặc đổi chế độ và bấm “Kiểm tra PDF” lại để xuất PDF mới.';
+      } else {
+        $('pdfPreview').innerHTML = '<div class="empty">Bản xem trước PDF đã bôi đỏ sẽ xuất hiện tại đây.</div>';
+        $('pdfNote').textContent = '';
+      }
+    }
+
+    function syncAutoSplitInputs() {
+      const dis = $('autoSplit').checked;
+      $('textPages').disabled = dis;
+      $('sourcePages').disabled = dis;
+    }
+
+    function setPdfMode(m) {
+      pdfMode = m;
+      document.querySelectorAll('[data-pdf]').forEach(b => b.classList.toggle('active', b.dataset.pdf === m));
+      $('pageFields').classList.toggle('hide', m !== '2B');
+      $('uploads').innerHTML = (
+        m === '2C'
+          ? [['sourceFile', 'Source PDF'], ['targetFile', 'Target PDF']]
+          : [['targetFile', m === '2B' ? 'Combined PDF (Text + Source Appendix)' : 'Target PDF (Abstract/Summary + Body)']]
+      ).map(([id, label]) => `
+        <label class="drop">
+          <strong>${label}</strong>
+          <small>Chọn tệp PDF</small><br>
+          <input type="file" id="${id}" accept="application/pdf,.pdf">
+        </label>`).join('');
+
+      document.querySelectorAll('.drop').forEach(el => {
+        el.ondragover = e => { e.preventDefault(); el.classList.add('drag'); };
+        el.ondragleave = () => el.classList.remove('drag');
+        el.ondrop = e => {
+          e.preventDefault();
+          el.classList.remove('drag');
+          const file = e.dataTransfer.files[0];
+          if (file) {
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            el.querySelector('input').files = dt.files;
+          }
+        };
+      });
+
+      if (tab === 'pdf' && m === '2A') setTask('Summary', false);
+      else setTask(savedTextTask, false);
+      syncAutoSplitInputs();
+    }
+
+    function apiUrl(path) {
+      const originFallback = location.protocol.startsWith('http') ? location.origin : 'http://127.0.0.1:8000';
+      const base = $('apiBase').value.trim() || originFallback;
+      return new URL(path, base.endsWith('/') ? base : base + '/').href;
+    }
+
+    async function request(path, options) {
+      const r = await fetch(apiUrl(path), options);
+      if (!r.ok) {
+        const raw = await r.text();
+        let detail = raw.slice(0, 300);
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.detail) {
+            detail = typeof parsed.detail === 'string' ? parsed.detail : JSON.stringify(parsed.detail);
+          }
+        } catch (_) {}
+        throw Error(detail || `HTTP ${r.status}`);
+      }
+      return r.json();
+    }
+
+    async function connectToBackend(silent = false) {
+      showError();
+      try {
+        const c = await request('/api/config');
+        connected = true;
+        $('connection').value = 'api';
+        $('apiFields').classList.remove('hide');
+        textResult = pdfResult = null;
+        pdfSample = false;
+        configure(c);
+        $('apiStatus').textContent = 'Đã kết nối FastAPI thành công.';
+        $('demoTag').textContent = 'LIVE · FastAPI Local';
+        if (c.presets && c.presets.length) loadPreset(c.presets[Math.min(2, c.presets.length - 1)]);
+        return true;
+      } catch (e) {
+        connected = false;
+        if (!silent) {
+          refresh();
+          showError('Không kết nối được backend FastAPI: ' + e.message);
+          $('apiStatus').textContent = 'Chưa kết nối.';
+        }
+        return false;
+      }
+    }
+
+    function switchToDemoMode() {
+      connected = false;
+      $('connection').value = 'demo';
+      $('apiFields').classList.add('hide');
+      textResult = pdfResult = null;
+      pdfSample = false;
+      configure(demoConfig);
+      $('demoTag').textContent = 'UI DEMO · Dữ liệu giả lập';
+      $('apiStatus').textContent = 'Backend chưa bật — dùng dữ liệu minh họa.';
+      loadPreset(demoExamples[2]);
+      textResult = buildDemoSample(demoExamples[2]);
+      renderText();
+    }
+
+    $('connect').onclick = () => connectToBackend(false);
+
+    $('connection').onchange = () => {
+      if ($('connection').value === 'demo') {
+        switchToDemoMode();
+      } else {
+        connected = false;
+        textResult = pdfResult = null;
+        pdfSample = false;
+        $('apiFields').classList.remove('hide');
+        $('demoTag').textContent = 'Chờ kết nối API';
+        $('apiStatus').textContent = 'Nhấn “Kết nối lại API”.';
+        $('device').classList.remove('on');
+        $('device').textContent = '● Chưa kết nối';
+        [['statusD', 'DeBERTa Sentence'], ['statusB', 'BERT'], ['statusT', 'DeBERTa Token']].forEach(([id, lbl]) => {
+          $(id).classList.remove('on');
+          $(id).textContent = `${lbl} · chưa kết nối`;
+        });
+        $('presets').innerHTML = '';
+        refresh();
+        connectToBackend(false);
+      }
+    };
+
+    $('analyze').onclick = async () => {
+      showError();
+      if (!$('context').value.trim() || !$('response').value.trim()) {
+        return showError('Vui lòng nhập đầy đủ cả Source và LLM Response.');
+      }
+      const btn = $('analyze');
+      btn.disabled = true;
+      btn.textContent = 'Đang phân tích…';
+      try {
+        if ($('connection').value === 'demo') {
+          const p = demoExamples.find(x => x.context === $('context').value && x.response === $('response').value && x.task_type === task);
+          if (!p) throw Error('Chế độ Demo chỉ dựng sẵn 4 ví dụ mẫu. Hãy chạy FastAPI để phân tích văn bản bất kỳ.');
+          textResult = buildDemoSample(p);
+        } else {
+          textResult = await request('/api/analyze/text', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...params(), context: $('context').value, response: $('response').value })
+          });
+        }
+        selectedText = null;
+        renderText();
+      } catch (e) {
+        showError(e.message);
+      } finally {
+        btn.textContent = 'Analyze Hallucinations';
+        refresh();
+      }
+    };
+
+    $('clear').onclick = () => {
+      $('context').value = $('response').value = '';
+      textResult = null;
+      selectedText = null;
+      renderText();
+      showError();
+    };
+
+    function parsePages(v) {
+      if (!/^\s*\d+\s*(?:-\s*\d+\s*)?(?:,\s*\d+\s*(?:-\s*\d+\s*)?)*$/.test(v)) {
+        throw Error('Khoảng trang không hợp lệ (ví dụ: 1 hoặc 1-3,5).');
+      }
+      const set = new Set();
+      for (const p of v.split(',')) {
+        const [a, b = a] = p.split('-').map(Number);
+        if (a < 1 || b < a || b > 100000) throw Error('Khoảng trang không hợp lệ.');
+        for (let i = a; i <= b; i++) set.add(i);
+      }
+      return set;
+    }
+
+    $('pdfAnalyze').onclick = async () => {
+      showError();
+      try {
+        const target = $('targetFile')?.files[0];
+        const source = $('sourceFile')?.files[0];
+        if (!target || (pdfMode === '2C' && !source)) throw Error('Vui lòng chọn đủ tệp PDF trước khi kiểm tra.');
+        if ([target, source].filter(Boolean).some(f => !f.name.toLowerCase().endsWith('.pdf'))) {
+          throw Error('Chỉ hỗ trợ tệp định dạng .pdf.');
+        }
+        if (pdfMode === '2B' && !$('autoSplit').checked) {
+          const a = parsePages($('textPages').value);
+          const b = parsePages($('sourcePages').value);
+          if ([...a].some(i => b.has(i))) throw Error('Trang chứa nguồn và trang cần kiểm tra không được trùng nhau.');
+        }
+        if ($('connection').value === 'demo') {
+          throw Error('Chế độ Demo không xử lý PDF. Hãy bấm “Xem kết quả mẫu” hoặc chạy FastAPI Local.');
+        }
+
+        const f = new FormData();
+        for (const [k, v] of Object.entries({ ...params(), pdf_mode: pdfMode })) f.append(k, v);
+        f.append('target_file', target);
+        if (pdfMode === '2C') f.append('source_file', source);
+        if (pdfMode === '2B') {
+          f.append('text_pages', $('textPages').value);
+          f.append('source_pages', $('sourcePages').value);
+          f.append('auto_split_heading', $('autoSplit').checked);
+        }
+
+        $('progress').classList.remove('hide');
+        $('pdfAnalyze').disabled = true;
+        pdfResult = await request('/api/analyze/pdf', { method: 'POST', body: f });
+        pdfSample = false;
+        selectedPdf = null;
+        renderPdf();
+      } catch (e) {
+        showError(e.message);
+      } finally {
+        $('progress').classList.add('hide');
+        refresh();
+      }
+    };
+
+    $('pdfDemo').onclick = () => {
+      showError();
+      pdfResult = { ...buildDemoSample(demoExamples[2]), total_pages: 3, elapsed_sec: 3.4 };
+      pdfResult.sentences.forEach(s => { s.page = 1; });
+      pdfSample = true;
+      selectedPdf = null;
+      renderPdf();
+    };
+
+    sliderDefs.forEach(([id]) => { $(id).oninput = refresh; });
+    $('mode').onchange = () => resetSliders();
+    $('optSoftGate').onchange = refresh;
+    $('optCalib').onchange = () => resetSliders();
+    $('reset').onclick = resetSliders;
+    $('autoSplit').onchange = syncAutoSplitInputs;
+
+    document.querySelectorAll('[data-task]').forEach(b => {
+      b.onclick = () => setTask(b.dataset.task, true);
+    });
+    document.querySelectorAll('[data-view]').forEach(b => {
+      b.onclick = () => {
+        view = b.dataset.view;
+        document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x === b));
+        renderText();
+      };
+    });
+    document.querySelectorAll('[data-pdf]').forEach(b => {
+      b.onclick = () => setPdfMode(b.dataset.pdf);
+    });
+    document.querySelectorAll('[data-tab]').forEach(b => {
+      b.onclick = () => {
+        tab = b.dataset.tab;
+        document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('active', x === b));
+        $('textTab').classList.toggle('hide', tab !== 'text');
+        $('pdfTab').classList.toggle('hide', tab !== 'pdf');
+        if (tab === 'pdf' && pdfMode === '2A') setTask('Summary', false);
+        else setTask(savedTextTask, false);
+        showError();
+      };
+    });
+
+    (async function init() {
+      $('apiBase').value = location.protocol.startsWith('http') ? location.origin : 'http://127.0.0.1:8000';
+      setPdfMode('2A');
+      if (location.protocol.startsWith('http')) {
+        const ok = await connectToBackend(true);
+        if (!ok) switchToDemoMode();
+      } else {
+        switchToDemoMode();
+      }
+    })();
+  </script>
+</body>
+</html>

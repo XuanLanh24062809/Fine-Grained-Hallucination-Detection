@@ -1,0 +1,73 @@
+{
+  "method": "per_task_platt_scaling",
+  "per_task": {
+    "QA": {
+      "deberta": {
+        "a": 0.415923,
+        "b": -0.825587,
+        "use_logit": true
+      },
+      "bert": {
+        "a": 0.474059,
+        "b": -0.749414,
+        "use_logit": true
+      },
+      "ensemble": {
+        "a": 0.501823,
+        "b": -0.614773,
+        "use_logit": true
+      }
+    },
+    "Summary": {
+      "deberta": {
+        "a": 0.439103,
+        "b": -0.609435,
+        "use_logit": true
+      },
+      "bert": {
+        "a": 0.390297,
+        "b": -1.353516,
+        "use_logit": true
+      },
+      "ensemble": {
+        "a": 0.439103,
+        "b": -0.609435,
+        "use_logit": true
+      }
+    },
+    "Data2txt": {
+      "deberta": {
+        "a": 0.541576,
+        "b": -0.534803,
+        "use_logit": true
+      },
+      "bert": {
+        "a": 0.637769,
+        "b": -0.724516,
+        "use_logit": true
+      },
+      "ensemble": {
+        "a": 0.759733,
+        "b": -0.446491,
+        "use_logit": true
+      }
+    }
+  },
+  "calibrated_thresholds": {
+    "deberta": {
+      "QA": 0.13,
+      "Summary": 0.12,
+      "Data2txt": 0.29
+    },
+    "ensemble": {
+      "QA": 0.2,
+      "Summary": 0.12,
+      "Data2txt": 0.4
+    },
+    "bert": {
+      "QA": 0.18,
+      "Summary": 0.11,
+      "Data2txt": 0.39
+    }
+  }
+}

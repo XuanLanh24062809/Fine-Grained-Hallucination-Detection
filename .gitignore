@@ -1,0 +1,13 @@
+# Môi trường ảo & file cache Python
+.venv/
+__pycache__/
+*.py[cod]
+.vscode/
+
+# Dữ liệu tạm khi chạy web demo
+temp_jobs/
+
+# Bỏ qua toàn bộ thư mục con chứa weights nặng trong models/, chỉ giữ lại json
+models/*
+!models/calibration.json
+!models/README_MODELS.txt
