@@ -79,3 +79,56 @@ Muốn sinh thêm PDF lấy trực tiếp từ dữ liệu thật tập Test c�
 ```bash
 python generate_demo_pdfs.py --ragtruth_test path/to/test_sent.jsonl
 ```
+
+# Verity — Fine-Grained Hallucination Detection
+
+Hệ thống kiểm tra và phát hiện ảo giác (hallucination detection) đa tác vụ (**QA**, **Summary**, **Data2txt**) ở mức câu và mức token (span-level), hỗ trợ đối chiếu bằng chứng BM25 và chú thích trực tiếp trên tài liệu PDF.
+
+## Cấu trúc thư mục
+
+```text
+Fine-Grained-Hallucination-Detection/
+├── app.py                  # FastAPI web server
+├── config.py               # Cấu hình đường dẫn và ngưỡng mặc định
+├── pipeline.py             # Pipeline suy luận (BM25 + BERT/DeBERTa)
+├── pdf_service.py          # Xử lý đọc và bôi đỏ span trên PDF (PyMuPDF)
+├── download_models.py      # Script tải trọng số mô hình từ Hugging Face Hub
+├── requirements.txt        # Danh sách thư viện Python
+├── demo_pdfs/              # Tài liệu PDF mẫu để kiểm thử
+├── static/                 # Giao diện web (HTML/CSS/JS)
+└── models/                 # Thư mục lưu trọng số mô hình & calibration.json
+```
+
+## Cài đặt và chạy ứng dụng (Local Setup)
+
+### 1. Tải mã nguồn từ GitHub
+```bash
+git clone [https://github.com/XuanLanh24062809/Fine-Grained-Hallucination-Detection.git](https://github.com/XuanLanh24062809/Fine-Grained-Hallucination-Detection.git)
+cd Fine-Grained-Hallucination-Detection
+```
+
+### 2. Tạo môi trường ảo và cài đặt thư viện
+```bash
+python -m venv .venv
+
+# Kích hoạt trên Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+
+# Kích hoạt trên macOS / Linux:
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+*(Nếu môi trường báo thiếu gói ngôn ngữ spaCy, chạy thêm: `python -m spacy download en_core_web_sm`)*
+
+### 3. Tải trọng số mô hình
+Chạy script sau để tự động tải 3 bộ mô hình (`bert_baseline`, `deberta_sentence`, `deberta_token`) từ Hugging Face Hub vào thư mục `models/`:
+```bash
+python download_models.py
+```
+
+### 4. Khởi chạy Web Demo
+```bash
+python app.py
+```
+Sau khi server khởi động, mở trình duyệt và truy cập địa chỉ: `http://127.0.0.1:8000`
