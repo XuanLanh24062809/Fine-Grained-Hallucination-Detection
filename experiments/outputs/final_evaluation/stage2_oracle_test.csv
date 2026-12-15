@@ -1,0 +1,5 @@
+Mode,Task,N_Hallu,Char_Span_F1,Char_Prec,Char_Rec,Span_F1_IoU05,Mean_IoU_Hallu
+Oracle_Stage2(th=0.20),QA,343,0.8664,0.8834,0.8501,0.7658,0.7771
+Oracle_Stage2(th=0.20),Summary,247,0.6719,0.7515,0.6075,0.538,0.5405
+Oracle_Stage2(th=0.20),Data2txt,894,0.7174,0.6539,0.7945,0.5699,0.6005
+Oracle_Stage2(th=0.20),OVERALL,1484,0.7564,0.7419,0.7714,0.607,0.6313

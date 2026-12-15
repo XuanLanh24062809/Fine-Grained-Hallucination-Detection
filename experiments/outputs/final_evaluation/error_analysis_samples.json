@@ -1,0 +1,463 @@
+{
+  "selected_stage1_model": "Ensemble_Global",
+  "samples": {
+    "FP": [
+      {
+        "row_idx": 8633,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9933,
+        "sentence": "The restaurant has a rating of 2.5 stars on Google and has received mixed reviews from its customers.",
+        "pred_span_texts": [
+          "Google"
+        ]
+      },
+      {
+        "row_idx": 15413,
+        "task_type": "QA",
+        "prob_hallu": 0.9928,
+        "sentence": "Although I studied hard, I failed the exam.",
+        "pred_span_texts": [
+          "Although I studied hard, I failed the exam."
+        ]
+      },
+      {
+        "row_idx": 14618,
+        "task_type": "QA",
+        "prob_hallu": 0.9926,
+        "sentence": "After 20-30 minutes of basting, check the internal temperature of the prime rib with a meat thermometer.",
+        "pred_span_texts": [
+          "After 20-30 minutes of basting, check the internal temperature of the prime rib with a meat thermometer."
+        ]
+      },
+      {
+        "row_idx": 12584,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9924,
+        "sentence": "According to the data, Ca' Dario offers outdoor seating, WiFi, and takes reservations.",
+        "pred_span_texts": [
+          "WiFi,",
+          "takes reservations"
+        ]
+      },
+      {
+        "row_idx": 14646,
+        "task_type": "QA",
+        "prob_hallu": 0.9912,
+        "sentence": "6. Turn off the oven (or reduce heat to 350°F and continue to roast for an additional 15-20 minutes per pound for medium-rare, or 20-25 minutes per pound for medium).\n",
+        "pred_span_texts": [
+          "(or reduce heat to 350°F and continue to roast for an additional 15-20 minutes per pound for medium-rare, or 20-25 minutes per pound for medium)."
+        ]
+      },
+      {
+        "row_idx": 16881,
+        "task_type": "QA",
+        "prob_hallu": 0.9911,
+        "sentence": "8. Learn some basic German phrases: While many Germans speak English fluently, it's always appreciated when visitors make an effort to speak the local language.",
+        "pred_span_texts": [
+          "8. Learn some basic German phrases: While many Germans speak English fluently, it's always appreciated when visitors make an effort to speak the local language."
+        ]
+      },
+      {
+        "row_idx": 8754,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9891,
+        "sentence": "The restaurant's casual and intimate atmosphere may appeal to those looking for a relaxed dining experience.",
+        "pred_span_texts": [
+          "intimate atmosphere"
+        ]
+      },
+      {
+        "row_idx": 5189,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9889,
+        "sentence": "They offer a variety of sandwiches, including vegetarian and gluten-free options, as well as takeout and delivery.",
+        "pred_span_texts": [
+          "including vegetarian and gluten-free options",
+          "delivery"
+        ]
+      },
+      {
+        "row_idx": 5508,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9884,
+        "sentence": "However, they do offer takeout and catering services.",
+        "pred_span_texts": [
+          "catering services"
+        ]
+      },
+      {
+        "row_idx": 8598,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9866,
+        "sentence": "The bakery has a cozy and intimate atmosphere, with both indoor and outdoor seating options available.",
+        "pred_span_texts": [
+          "intimate atmosphere"
+        ]
+      },
+      {
+        "row_idx": 18196,
+        "task_type": "QA",
+        "prob_hallu": 0.9864,
+        "sentence": "The side effects mentioned in the passages are limited, but it's worth noting that clove tea may cause an allergic reaction in some people.",
+        "pred_span_texts": [
+          "but it's worth noting that clove tea may cause an allergic reaction in some people."
+        ]
+      },
+      {
+        "row_idx": 12799,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.986,
+        "sentence": "They do offer takeout and catering options.\n\n",
+        "pred_span_texts": [
+          "catering options"
+        ]
+      },
+      {
+        "row_idx": 18215,
+        "task_type": "QA",
+        "prob_hallu": 0.9856,
+        "sentence": "However, it is important to note that excessive consumption of clove tea may cause stomach irritation, nausea, and diarrhea.",
+        "pred_span_texts": [
+          "However, it is important to note that excessive consumption of clove tea may cause stomach irritation, nausea, and diarrhea."
+        ]
+      },
+      {
+        "row_idx": 17747,
+        "task_type": "QA",
+        "prob_hallu": 0.9853,
+        "sentence": "Global connectivity: Technology has enabled employees to interact with a global market and work remotely, allowing for greater flexibility and mobility.\n\n",
+        "pred_span_texts": [
+          "Global connectivity: Technology has enabled employees to interact with a global market and work remotely, allowing for greater flexibility and mobility."
+        ]
+      },
+      {
+        "row_idx": 17849,
+        "task_type": "QA",
+        "prob_hallu": 0.9853,
+        "sentence": "Whether they can improve cognitive function or memory\n*",
+        "pred_span_texts": [
+          "Whether they can improve cognitive function or memory\n*"
+        ]
+      }
+    ],
+    "FN": [
+      {
+        "row_idx": 7489,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.0011,
+        "sentence": "One customer had a terrible experience at the bar, where the bouncers were rude and said disturbing things to him.",
+        "gold_span_texts": [
+          "him"
+        ]
+      },
+      {
+        "row_idx": 12784,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.0012,
+        "sentence": "It offers a variety of cuisines including Mexican, American (Traditional), Burgers, and Seafood.",
+        "gold_span_texts": [
+          "Seafood"
+        ]
+      },
+      {
+        "row_idx": 13713,
+        "task_type": "QA",
+        "prob_hallu": 0.0012,
+        "sentence": "* Connect your iPhone to the computer and wait for iTunes to sync.\n\n",
+        "gold_span_texts": [
+          "Connect your iPhone to the computer and wait for iTunes to sync."
+        ]
+      },
+      {
+        "row_idx": 17348,
+        "task_type": "QA",
+        "prob_hallu": 0.0013,
+        "sentence": "Video guides showing what each skill move looks like are available at the top of the relevant page.",
+        "gold_span_texts": [
+          "Video guides showing what each skill move looks like are available at the top of the relevant page."
+        ]
+      },
+      {
+        "row_idx": 13387,
+        "task_type": "QA",
+        "prob_hallu": 0.0014,
+        "sentence": "The flag must be folded in the customary triangle fold.",
+        "gold_span_texts": [
+          "The flag must be folded in the customary triangle fold."
+        ]
+      },
+      {
+        "row_idx": 16118,
+        "task_type": "QA",
+        "prob_hallu": 0.0014,
+        "sentence": "It is always best to check the ingredient label to determine if a food contains gluten.",
+        "gold_span_texts": [
+          "It is always best to check the ingredient label to determine if a food contains gluten."
+        ]
+      },
+      {
+        "row_idx": 13386,
+        "task_type": "QA",
+        "prob_hallu": 0.0014,
+        "sentence": "If you are able to personally discharge your worn flag from service, the ceremony that follows is the proper way.",
+        "gold_span_texts": [
+          "If you are able to personally discharge your worn flag from service, the ceremony that follows is the proper way."
+        ]
+      },
+      {
+        "row_idx": 2896,
+        "task_type": "Summary",
+        "prob_hallu": 0.0015,
+        "sentence": "The beer is set to hit shelves in the fall, with proceeds going towards various social and environmental initiatives.",
+        "gold_span_texts": [
+          "with proceeds going towards various social and environmental initiatives."
+        ]
+      },
+      {
+        "row_idx": 6349,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.0015,
+        "sentence": "The restaurant offers a variety of food options including American (Traditional), Tapas/Small Plates, Tapas Bars, Wine Bars, Bars, Nightlife, Wineries, American (New), Restaurants, Arts & Entertainment, and Wine Tasting Room.",
+        "gold_span_texts": [
+          "."
+        ]
+      },
+      {
+        "row_idx": 13385,
+        "task_type": "QA",
+        "prob_hallu": 0.0016,
+        "sentence": "Burn the flag in a proper ceremony.",
+        "gold_span_texts": [
+          "Burn the flag in a proper ceremony."
+        ]
+      },
+      {
+        "row_idx": 2899,
+        "task_type": "Summary",
+        "prob_hallu": 0.0016,
+        "sentence": "The brew will hit shelves in the fall, with proceeds supporting social and environmental causes.",
+        "gold_span_texts": [
+          "with proceeds supporting social and environmental causes."
+        ]
+      },
+      {
+        "row_idx": 11008,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.0017,
+        "sentence": "They offer food delivery services and sell chicken wings, sandwiches, and other American cuisine.",
+        "gold_span_texts": [
+          "."
+        ]
+      },
+      {
+        "row_idx": 13318,
+        "task_type": "QA",
+        "prob_hallu": 0.0017,
+        "sentence": "5. Scroll down to the Default browser section.\n",
+        "gold_span_texts": [
+          "5. Scroll down to the Default browser section.\n"
+        ]
+      },
+      {
+        "row_idx": 18228,
+        "task_type": "QA",
+        "prob_hallu": 0.0019,
+        "sentence": "Additionally, you can also use SIP devices to make outgoing calls using your Google Voice account.",
+        "gold_span_texts": [
+          "Google Voice account."
+        ]
+      },
+      {
+        "row_idx": 2097,
+        "task_type": "Summary",
+        "prob_hallu": 0.0019,
+        "sentence": "If successful, Obama will leave a lasting legacy in Latin America beyond the handshake with Castro.",
+        "gold_span_texts": [
+          "If successful, Obama will leave a lasting legacy in Latin America beyond the handshake with Castro."
+        ]
+      }
+    ],
+    "low_iou_spans": [
+      {
+        "row_idx": 5289,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.3366,
+        "char_iou": 0.0,
+        "sentence": "The business is open seven days a week, with varying hours depending on the day, and offers reservations for parties of all sizes.",
+        "gold_span_texts": [
+          "for parties of all sizes"
+        ],
+        "pred_span_texts": [
+          "open seven days a week",
+          "offers reservations"
+        ]
+      },
+      {
+        "row_idx": 6301,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9808,
+        "char_iou": 0.0,
+        "sentence": "With a rating of 4.0 stars and over 30 reviews, this pub has established itself as a local favorite, offering a welcoming atmosphere, delicious food, and an extensive selection of drinks.",
+        "gold_span_texts": [
+          "over 30 reviews"
+        ],
+        "pred_span_texts": []
+      },
+      {
+        "row_idx": 7006,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9847,
+        "char_iou": 0.0,
+        "sentence": "The atmosphere is casual and relaxed, with both indoor and outdoor seating options.",
+        "gold_span_texts": [
+          "with both indoor and outdoor seating options"
+        ],
+        "pred_span_texts": [
+          "The atmosphere is casual"
+        ]
+      },
+      {
+        "row_idx": 7518,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.5019,
+        "char_iou": 0.0,
+        "sentence": "O'Malleys Bar is a great spot for both locals and visitors looking for a casual place to watch a game or grab a drink in a low-key setting.",
+        "gold_span_texts": [
+          "casual place"
+        ],
+        "pred_span_texts": []
+      },
+      {
+        "row_idx": 7606,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9853,
+        "char_iou": 0.0,
+        "sentence": "With a rating of 4.5 stars and over 100 reviews, the business has received positive feedback from customers, particularly for its peaceful and scenic surroundings, delicious food, and friendly staff.",
+        "gold_span_texts": [
+          "100"
+        ],
+        "pred_span_texts": []
+      },
+      {
+        "row_idx": 7861,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.3331,
+        "char_iou": 0.0,
+        "sentence": "The restaurant has a cozy and casual atmosphere, with outdoor seating available.",
+        "gold_span_texts": [
+          "with outdoor seating available."
+        ],
+        "pred_span_texts": []
+      },
+      {
+        "row_idx": 8388,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9831,
+        "char_iou": 0.0,
+        "sentence": "With an average rating of 3.5 stars and over 100 reviews, the restaurant has received positive feedback for its delicious crème brûlée and great ambiance, including outdoor seating.",
+        "gold_span_texts": [
+          "100"
+        ],
+        "pred_span_texts": []
+      },
+      {
+        "row_idx": 8456,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.7105,
+        "char_iou": 0.0,
+        "sentence": "The truck is open Monday and Thursday in Santa Barbara, and Tuesday, Wednesday, Friday, and Sunday in Lompoc, Vandenberg, and Lompoc.",
+        "gold_span_texts": [
+          "The truck is open Monday"
+        ],
+        "pred_span_texts": [
+          "Tuesday, Wednesday, Friday, and Sunday in Lompoc"
+        ]
+      },
+      {
+        "row_idx": 8548,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.7832,
+        "char_iou": 0.0,
+        "sentence": "Overall, Del Pueblo Cafe seems to be a popular and trendy spot for Mexican cuisine in Santa Barbara.",
+        "gold_span_texts": [
+          "trendy spot"
+        ],
+        "pred_span_texts": []
+      },
+      {
+        "row_idx": 8682,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9506,
+        "char_iou": 0.0,
+        "sentence": "The business is open seven days a week from 11 am to 9 pm.",
+        "gold_span_texts": [
+          "The business is open seven days a week"
+        ],
+        "pred_span_texts": [
+          "11 am to 9 pm"
+        ]
+      },
+      {
+        "row_idx": 9485,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.6071,
+        "char_iou": 0.0,
+        "sentence": "The restaurant does not take reservations, but there is outdoor seating available.",
+        "gold_span_texts": [
+          "The restaurant does not take reservations"
+        ],
+        "pred_span_texts": [
+          "there is outdoor seating available"
+        ]
+      },
+      {
+        "row_idx": 9614,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.2994,
+        "char_iou": 0.0,
+        "sentence": "The restaurant is open for lunch only and does not take reservations, but customers have reported quick service and a welcoming atmosphere.",
+        "gold_span_texts": [
+          "does not take reservations"
+        ],
+        "pred_span_texts": [
+          "service"
+        ]
+      },
+      {
+        "row_idx": 9813,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9842,
+        "char_iou": 0.0,
+        "sentence": "With a rating of 4.0 stars and over 30 reviews, Tiburon Tavern is a top choice for locals and visitors alike.\n\n",
+        "gold_span_texts": [
+          "30"
+        ],
+        "pred_span_texts": []
+      },
+      {
+        "row_idx": 10093,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.7054,
+        "char_iou": 0.0,
+        "sentence": "* Cuisine: Spanish, Tapas/Small Plates, Tex-Mex, American (New), American (Traditional), Mexican\n* Location: 532 State St, Santa Barbara, CA\n* Hours: 11 am - 11 pm, seven days a week\n*",
+        "gold_span_texts": [
+          "seven days a week"
+        ],
+        "pred_span_texts": [
+          "11 am - 11 pm"
+        ]
+      },
+      {
+        "row_idx": 10670,
+        "task_type": "Data2txt",
+        "prob_hallu": 0.9319,
+        "char_iou": 0.0,
+        "sentence": "They do not offer reservations, takeout, or Wi-Fi.",
+        "gold_span_texts": [
+          "They do not offer reservations, takeout"
+        ],
+        "pred_span_texts": []
+      }
+    ]
+  }
+}
